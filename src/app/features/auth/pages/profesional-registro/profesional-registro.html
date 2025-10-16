@@ -1,0 +1,232 @@
+<section class="min-h-screen bg-base-200 flex items-center">
+  <div class="container mx-auto px-4">
+    <div class="mx-auto w-full max-w-2xl">
+      <div
+        class="card bg-base-100 shadow-xl rounded-2xl"
+        style="border-top: 4px solid hsl(var(--s))"
+      >
+        <div class="card-body p-6 md:p-8">
+          <!-- Header -->
+          <div class="flex items-center justify-center gap-3">
+            <img src="logos/bmv-color-50x50.png" alt="BMV" class="h-10 w-auto" />
+            <h1 class="text-xl md:text-2xl font-bold text-primary">
+              Registro Profesional
+            </h1>
+          </div>
+
+          <p class="text-center text-sm text-base-content/70 mt-2">
+            Completa tus datos para crear tu cuenta profesional en la plataforma.
+          </p>
+
+          <!-- Divider -->
+          <div class="divider my-5 text-secondary">Datos personales</div>
+
+          <!-- Formulario -->
+          <form
+            class="grid grid-cols-1 md:grid-cols-2 gap-5"
+            [formGroup]="form"
+            (ngSubmit)="onSubmit()"
+          >
+            <!-- NOMBRE -->
+            <label class="form-control">
+              <span class="label-text font-medium">Nombre(s)*</span>
+              <input
+                type="text"
+                class="input input-bordered w-full"
+                formControlName="nombre"
+                placeholder="Ej. Juan Carlos"
+              />
+              <span
+                class="text-error text-sm mt-1"
+                *ngIf="form.get('nombre')?.touched && form.get('nombre')?.invalid"
+              >
+                {{
+                  form.get('nombre')?.errors?.['required']
+                    ? 'El nombre es obligatorio.'
+                    : 'Solo se permiten letras.'
+                }}
+              </span>
+            </label>
+
+            <!-- APELLIDO -->
+            <label class="form-control">
+              <span class="label-text font-medium">Apellido(s)*</span>
+              <input
+                type="text"
+                class="input input-bordered w-full"
+                formControlName="apellido"
+                placeholder="Ej. García López"
+              />
+              <span
+                class="text-error text-sm mt-1"
+                *ngIf="form.get('apellido')?.touched && form.get('apellido')?.invalid"
+              >
+                {{
+                  form.get('apellido')?.errors?.['required']
+                    ? 'El apellido es obligatorio.'
+                    : 'Solo se permiten letras.'
+                }}
+              </span>
+            </label>
+
+            <!-- TIPO DOCUMENTO -->
+            <label class="form-control">
+              <span class="label-text font-medium">Tipo de documento*</span>
+              <select
+                class="select select-bordered w-full"
+                formControlName="tipoDocumento"
+              >
+                <option value="" disabled selected>Selecciona tipo</option>
+                <option value="cedula">Cédula</option>
+                <option value="pasaporte">Pasaporte</option>
+              </select>
+            </label>
+
+            <!-- NÚMERO DOCUMENTO -->
+            <label class="form-control">
+              <span class="label-text font-medium">Número*</span>
+              <input
+                type="text"
+                maxlength="10"
+                class="input input-bordered w-full"
+                formControlName="numeroDocumento"
+                placeholder="10 dígitos"
+                (keypress)="soloNumeros($event)"
+              />
+              <span
+                class="text-error text-sm mt-1"
+                *ngIf="form.get('numeroDocumento')?.touched && form.get('numeroDocumento')?.invalid"
+              >
+                {{
+                  form.get('numeroDocumento')?.errors?.['required']
+                    ? 'El número es obligatorio.'
+                    : 'Solo números (máx. 10 dígitos).'
+                }}
+              </span>
+              
+            </label>
+
+            <!-- PROVINCIA -->
+            <label class="form-control">
+              <span class="label-text font-medium">Provincia*</span>
+              <input
+                type="text"
+                class="input input-bordered w-full"
+                formControlName="provincia"
+                placeholder="Ej. El Oro"
+              />
+            </label>
+
+            <!-- CANTÓN -->
+            <label class="form-control">
+              <span class="label-text font-medium">Cantón*</span>
+              <input
+                type="text"
+                class="input input-bordered w-full"
+                formControlName="canton"
+                placeholder="Ej. Machala"
+              />
+            </label>
+
+            <!-- DIRECCIÓN -->
+            <label class="form-control md:col-span-2">
+              <span class="label-text font-medium">Dirección</span>
+              <input
+                type="text"
+                class="input input-bordered w-full"
+                formControlName="direccion"
+                placeholder="Calle principal y número"
+              />
+            </label>
+
+            <!-- TELÉFONO -->
+            <div class="flex gap-2 items-end md:col-span-2">
+              <select
+                class="select select-bordered w-24"
+                formControlName="codigoPais"
+              >
+                <option value="+593">🇪🇨 +593</option>
+                <option value="+57">🇨🇴 +57</option>
+                <option value="+51">🇵🇪 +51</option>
+              </select>
+              <input
+                type="text"
+                class="input input-bordered flex-1"
+                placeholder="99 517 6954"
+                formControlName="telefono"
+                (keypress)="soloNumeros($event)"
+              />
+            </div>
+
+            <!-- EMAIL -->
+            <label class="form-control md:col-span-2">
+              <span class="label-text font-medium">Correo electrónico*</span>
+              <input
+                type="email"
+                class="input input-bordered w-full"
+                formControlName="email"
+                placeholder="usuario@dominio.com"
+              />
+              <span
+                class="text-error text-sm mt-1"
+                *ngIf="form.get('email')?.touched && form.get('email')?.invalid"
+              >
+                {{
+                  form.get('email')?.errors?.['required']
+                    ? 'El correo es obligatorio.'
+                    : 'Formato inválido, debe incluir un dominio.'
+                }}
+              </span>
+            </label>
+
+            <!-- CONTRASEÑA -->
+            <label class="form-control md:col-span-2 relative">
+              <span class="label-text font-medium">Contraseña*</span>
+              <input
+                [type]="showPassword ? 'text' : 'password'"
+                class="input input-bordered w-full pr-10"
+                formControlName="password"
+                placeholder="Crea una contraseña"
+              />
+              <fa-icon
+                [icon]="showPassword ? faEyeSlash : faEye"
+                (click)="togglePassword()"
+                class="absolute right-4 top-10 cursor-pointer text-gray-500"
+              ></fa-icon>
+              <span
+                class="text-error text-sm mt-1"
+                *ngIf="form.get('password')?.touched && form.get('password')?.invalid"
+              >
+                La contraseña es obligatoria.
+              </span>
+            </label>
+
+            <!-- ACEPTAR TÉRMINOS -->
+            <div class="md:col-span-2 flex items-start gap-2 text-sm">
+              <input type="checkbox" class="checkbox checkbox-sm mt-1" formControlName="acepto" />
+              <p>
+                Acepto los <a class="link link-primary">Términos y Condiciones</a>,
+                <a class="link link-primary">Política de Privacidad</a> y
+                <a class="link link-primary">Política de Cookies</a>.
+              </p>
+            </div>
+
+            <!-- BOTONES -->
+            <div class="md:col-span-2 flex justify-end gap-3 mt-4">
+              <button type="button" class="btn btn-outline btn-error" (click)="cancelar()">Cancelar</button>
+              <button type="submit" class="btn btn-primary" [disabled]="form.invalid">
+                Registrar
+              </button>
+            </div>
+          </form>
+
+          <!-- Footer -->
+          <p class="mt-6 text-center text-sm">
+            ¿Ya tienes una cuenta?
+            <a class="link link-secondary" routerLink="/auth/acceso">Inicia sesión</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
